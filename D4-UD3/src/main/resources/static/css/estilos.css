@@ -1,0 +1,278 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #000000;
+    background-color: #f1f1f1;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #111111;
+    color: #ffffff;
+    padding: 16px 32px;
+}
+
+.cabecera .marca {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+}
+
+.cabecera .saludo {
+    font-size: 15px;
+}
+
+.contenedor {
+    max-width: 1040px;
+    margin: 26px auto 40px auto;
+    padding: 0 20px;
+}
+
+.portada {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(135deg, #1b1b1b 0%, #3a3a3a 100%);
+}
+
+.portada-tarjeta {
+    max-width: 560px;
+    width: 100%;
+    padding: 40px 44px;
+}
+
+.etiqueta {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #555555;
+}
+
+h1 {
+    margin: 0 0 12px 0;
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+h2 {
+    margin: 0 0 14px 0;
+    font-size: 19px;
+}
+
+.texto {
+    margin: 0 0 20px 0;
+    color: #222222;
+}
+
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    padding: 26px 30px;
+    margin-bottom: 22px;
+}
+
+.formulario-nombre {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.formulario-nombre label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input[type="text"] {
+    padding: 11px 12px;
+    border: 1px solid #9a9a9a;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #000000;
+}
+
+input[type="number"] {
+    width: 86px;
+    padding: 7px 8px;
+    border: 1px solid #9a9a9a;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #000000;
+}
+
+.boton {
+    display: inline-block;
+    padding: 11px 20px;
+    border: 1px solid #111111;
+    border-radius: 5px;
+    background-color: #111111;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: #333333;
+}
+
+.boton-destacado {
+    background-color: #0b5d3b;
+    border-color: #0b5d3b;
+}
+
+.boton-destacado:hover {
+    background-color: #094a30;
+}
+
+.boton-secundario {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #111111;
+}
+
+.boton-secundario:hover {
+    background-color: #eeeeee;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 2px solid #111111;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #e2e2e2;
+    vertical-align: middle;
+}
+
+.descripcion {
+    color: #333333;
+    font-size: 14px;
+}
+
+.derecha {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.centro {
+    text-align: center;
+}
+
+.insignia {
+    display: inline-block;
+    padding: 3px 9px;
+    border: 1px solid #111111;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 2px solid #111111;
+    font-size: 17px;
+}
+
+.total strong {
+    font-size: 22px;
+}
+
+.mensaje-error,
+.mensaje-ok {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    border: 1px solid #111111;
+    background-color: #ffffff;
+    font-size: 14px;
+}
+
+.lista-avisos,
+.lista-errores {
+    margin: 0 0 18px 0;
+    padding: 14px 18px 14px 34px;
+    border-radius: 6px;
+    border: 1px solid #111111;
+    background-color: #ffffff;
+}
+
+.lista-errores {
+    border-left: 6px solid #8a1010;
+}
+
+.lista-avisos {
+    border-left: 6px solid #0b5d3b;
+}
+
+.lista-avisos li,
+.lista-errores li {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.confirmacion {
+    border-top: 6px solid #0b5d3b;
+}
+
+.detalle-compra {
+    margin: 0 0 18px 0;
+    padding-left: 22px;
+}
+
+.detalle-compra li {
+    margin: 6px 0;
+}
+
+@media (max-width: 720px) {
+    .descripcion {
+        display: none;
+    }
+
+    .tarjeta {
+        padding: 20px 16px;
+    }
+
+    .cabecera {
+        padding: 14px 18px;
+    }
+}

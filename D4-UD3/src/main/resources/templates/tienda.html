@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrito - SuplementosPro</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera(${usuario})}"></header>
+
+<div class="contenedor">
+    <div class="mensaje-ok" th:if="${error}" th:text="${error}"></div>
+    <ul class="lista-avisos" th:if="${avisos}">
+        <li th:each="aviso : ${avisos}" th:text="${aviso}"></li>
+    </ul>
+    <ul class="lista-errores" th:if="${errores}">
+        <li th:each="error : ${errores}" th:text="${error}"></li>
+    </ul>
+
+    <div class="tarjeta">
+        <h1>Catalogo de productos</h1>
+        <p class="texto">El stock que se muestra es <strong>provisional</strong>: puede cambiar mientras
+            decides. Si pides mas unidades de las disponibles, el carrito se ajustara automaticamente.</p>
+
+        <form th:action="@{/carrito/actualizar}" method="post">
+            <table>
+                <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Descripcion</th>
+                    <th class="derecha">Precio</th>
+                    <th class="centro">Stock provisional</th>
+                    <th class="centro">Cantidad</th>
+                    <th class="derecha">Subtotal</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${productos}">
+                    <td><strong th:text="${p.nombre}">Producto</strong></td>
+                    <td class="descripcion" th:text="${p.descripcion}">Descripcion</td>
+                    <td class="derecha" th:text="${#numbers.formatDecimal(p.precio,1,2)} + ' EUR'">0,00 EUR</td>
+                    <td class="centro">
+                        <span class="insignia"
+                              th:text="${stock.containsKey(p.id) ? stock[p.id] : 0} + ' uds.'">0 uds.</span>
+                    </td>
+                    <td class="centro">
+                        <input type="number" min="0" step="1"
+                               th:name="'cantidad_' + ${p.id}"
+                               th:max="${stock.containsKey(p.id) ? stock[p.id] : 0}"
+                               th:value="${carrito.containsKey(p.id) ? carrito[p.id] : 0}">
+                    </td>
+                    <td class="derecha"
+                        th:text="${#numbers.formatDecimal(p.precio * (carrito.containsKey(p.id) ? carrito[p.id] : 0),1,2)} + ' EUR'">0,00 EUR</td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="acciones">
+                <button type="submit" class="boton">Actualizar carrito</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Resumen del carrito</h2>
+        <p class="texto" th:if="${carrito.isEmpty()}">Todavia no has anadido ningun producto.</p>
+
+        <table th:unless="${carrito.isEmpty()}">
+            <thead>
+            <tr>
+                <th>Producto</th>
+                <th class="centro">Cantidad</th>
+                <th class="derecha">Precio unidad</th>
+                <th class="derecha">Importe</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="linea : ${carrito}">
+                <td th:text="${catalogo.getNombre(linea.key)}">Producto</td>
+                <td class="centro" th:text="${linea.value}">0</td>
+                <td class="derecha"
+                    th:text="${#numbers.formatDecimal(catalogo.getPrecio(linea.key),1,2)} + ' EUR'">0,00 EUR</td>
+                <td class="derecha"
+                    th:text="${#numbers.formatDecimal(catalogo.getPrecio(linea.key) * linea.value,1,2)} + ' EUR'">0,00 EUR</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="total">
+            <span>Importe provisional de la compra</span>
+            <strong th:text="${#numbers.formatDecimal(total,1,2)} + ' EUR'">0,00 EUR</strong>
+        </div>
+
+        <div class="acciones">
+            <form th:action="@{/carrito/finalizar}" method="post">
+                <button type="submit" class="boton boton-destacado">Finalizar compra</button>
+            </form>
+            <a class="boton boton-secundario" th:href="@{/reponedor}">Administrador de stock</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

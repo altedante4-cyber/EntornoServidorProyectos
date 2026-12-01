@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrador de stock - SuplementosPro</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera(${usuario})}"></header>
+
+<div class="contenedor">
+    <ul class="lista-avisos" th:if="${avisos}">
+        <li th:each="aviso : ${avisos}" th:text="${aviso}"></li>
+    </ul>
+
+    <div class="tarjeta">
+        <p class="etiqueta">Zona de administracion</p>
+        <h1>Reponer stock</h1>
+        <p class="texto">Introduce la nueva cantidad disponible de cada producto. Se muestra el stock
+            actual antes de modificarlo.</p>
+
+        <form th:action="@{/reponedor}" method="post">
+            <table>
+                <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th class="centro">Stock actual</th>
+                    <th class="centro">Nuevo stock</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${productos}">
+                    <td><strong th:text="${p.nombre}">Producto</strong></td>
+                    <td class="centro">
+                        <span class="insignia"
+                              th:text="${stock.containsKey(p.id) ? stock[p.id] : 0} + ' uds.'">0 uds.</span>
+                    </td>
+                    <td class="centro">
+                        <input type="number" min="0" step="1"
+                               th:name="'stock_' + ${p.id}"
+                               th:value="${stock.containsKey(p.id) ? stock[p.id] : 0}">
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="acciones">
+                <button type="submit" class="boton">Guardar nuevo stock</button>
+                <a class="boton boton-secundario" th:href="@{/tienda}">Volver a la tienda</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

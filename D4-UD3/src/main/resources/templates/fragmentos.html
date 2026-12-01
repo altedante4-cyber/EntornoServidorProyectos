@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="cabecera" th:fragment="cabecera(usuario)">
+    <div class="marca">SuplementosPro</div>
+    <div class="saludo" th:if="${usuario != null}">
+        Hola, <strong th:text="${usuario}">Usuario</strong>
+    </div>
+    <div class="saludo" th:if="${usuario == null}">
+        Hola, <strong>Administrador</strong>
+    </div>
+</header>
+</body>
+</html>

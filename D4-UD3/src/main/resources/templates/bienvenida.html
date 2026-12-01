@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bienvenido - SuplementosPro</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="portada">
+    <div class="tarjeta portada-tarjeta">
+        <p class="etiqueta">Tienda de suplementos deportivos</p>
+        <h1>Bienvenido a SuplementosPro</h1>
+        <p class="texto">Antes de empezar, dinos como te llamas. Tu nombre aparecera en el carrito,
+            en la confirmacion del pedido y en el registro de compras.</p>
+
+        <div class="mensaje-error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/entrar}" method="post" class="formulario-nombre">
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" type="text" name="nombre" placeholder="Escribe tu nombre" required autofocus>
+            <button type="submit" class="boton">Entrar en la tienda</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

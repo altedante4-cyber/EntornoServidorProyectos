@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Compra realizada - SuplementosPro</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header th:replace="~{fragmentos :: cabecera(${usuario})}"></header>
+
+<div class="contenedor">
+    <div class="tarjeta confirmacion">
+        <p class="etiqueta">Pedido confirmado</p>
+        <h1>Compra realizada correctamente</h1>
+        <p class="texto">Gracias por tu compra, <strong th:text="${usuario}">Usuario</strong>.
+            El stock se ha actualizado y la operacion se ha registrado en el fichero de compras.</p>
+
+        <div th:if="${lineas}">
+            <h2>Detalle del pedido</h2>
+            <ul class="detalle-compra">
+                <li th:each="linea : ${lineas}" th:text="${linea}">1 x Producto</li>
+            </ul>
+            <div class="total">
+                <span>Total pagado</span>
+                <strong th:text="${#numbers.formatDecimal(total,1,2)} + ' EUR'">0,00 EUR</strong>
+            </div>
+        </div>
+
+        <div class="acciones">
+            <a class="boton" th:href="@{/tienda}">Volver al carrito</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
