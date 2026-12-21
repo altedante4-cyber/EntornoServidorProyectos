@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+</head>
+<body>
+
+   
+        <form th:action="@{/guardar}" th:object="${Recepcion}" method="post">
+            <label for="fecha">Fecha:</label>
+            <input type="date" th:field="*{fecha}" required>
+            
+			<label for="nombreProveedor">Nombre Proveedor :</label>
+			<input type="text" th:field="*{nombreProvedor}" required>
+
+			<label for="Cantidad">Cantidad:</label>
+			<input type="number" th:field="*{cantidad}" required>
+
+			
+			<label for="nombre_producto">Nombre Producto:</label>
+			<input type="text" th:field="*{nombreProducto}" required>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </main>
+
+    
+</body>
+</html>

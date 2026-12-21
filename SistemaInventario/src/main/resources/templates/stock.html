@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+</head>
+<body>
+
+ <table style="border: 1px;">
+		<thead>
+			<tr>
+					<td>Id</td>
+					<td>Cantidad</td>
+					<td>Fecha</td>
+					<td>Nombre_Producto</td>
+					<td>Nombre_Provedor</td>
+				</tr>
+			
+		</thead>
+		
+		<tbody>
+				<tr th:each="elem : ${listastock}">
+						
+						<td th:text="${elem.id}"></td>
+						<td th:text="${elem.cantidad}"></td>
+						<td th:text="${elem.fecha}"></td>
+						<td th:text="${elem.nombreProducto}"></td>
+						<td th:text="${elem.nombreProvedor}"></td>
+					</tr>
+			
+		</tbody>
+			
+		
+	
+	
+ </table>
+    
+</body>
+</html>
