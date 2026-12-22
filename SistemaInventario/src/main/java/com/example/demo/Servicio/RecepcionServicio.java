@@ -1,5 +1,6 @@
 package com.example.demo.Servicio;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,4 +29,23 @@ public class RecepcionServicio {
 	 public List<Recepcion> listarRecepcion(){
 		 return repositorio.findAll();
 	 }
+	 
+	 public boolean borrarRecepcion(Recepcion recepcion) {
+		 	Recepcion r = encontrarRecepcion(recepcion.id);
+		 	
+		 	if(r == null ) {
+		 		return false ;
+		 	}
+		 	
+		 	repositorio.delete(r);
+		 	return true ;
+	 }
+	 
+	 public Recepcion encontrarRecepcion(Long idrecepcion) {
+		    return repositorio.findById(idrecepcion).orElse(null);
+		}
+	 
+	 
+	
+
 }

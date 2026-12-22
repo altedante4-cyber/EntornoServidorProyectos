@@ -7,6 +7,7 @@
 </head>
 <body>
 
+
  <table style="border: 1px;">
 		<thead>
 			<tr>
@@ -15,6 +16,7 @@
 					<td>Fecha</td>
 					<td>Nombre_Producto</td>
 					<td>Nombre_Provedor</td>
+				
 				</tr>
 			
 		</thead>
@@ -27,6 +29,10 @@
 						<td th:text="${elem.fecha}"></td>
 						<td th:text="${elem.nombreProducto}"></td>
 						<td th:text="${elem.nombreProvedor}"></td>
+						<form th:action="@{/borrarelemento/{idelemento}(idelemento=${elem.id})}" >
+							<td ><button>Borrar</button></td>
+							
+						</form>
 					</tr>
 			
 		</tbody>
@@ -36,5 +42,6 @@
 	
  </table>
     
+ <p th:text="${borrado}"></p>
 </body>
 </html>
